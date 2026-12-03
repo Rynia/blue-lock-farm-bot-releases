@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+
+# PyInstaller build artifacts
+build/
+dist/
+*.zip
+
+# Local runtime logs & personal user data
+*.log
+*.csv
+config.json
+lifetime_stats.json
+match_history.json
+rewards_log.json
+rewards_log.txt
+match_and_rewards_log.txt
+disconnect_log.txt
+playtime_rewards_log.txt
+walk_path.json
+spawn_memory.json
+session_runs.json
+session_runs_log.txt
+rewards_captures/
+spawn_snapshots/
+days/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
