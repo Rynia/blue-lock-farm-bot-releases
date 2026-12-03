@@ -458,26 +458,33 @@ def inspect_tournament_menu(
     if not info.menu_open:
         return info
 
-    # 1) Check Start button color (enabled = bright gold/yellow V>=175, S>=135; disabled = dim brown V~119)
+    # 1) Check Start button color (enabled = bright gold/yellow V>=168, S>=130; disabled = dim olive/brown V~115)
+    #    Keep sample patch strictly INSIDE the button (handles both short 'Start' and long 'Commencer'/'Iniciar'!)
     if info.start_btn is not None:
         lx = info.start_btn.cx - origin_x
         ly = info.start_btn.cy - origin_y
-        pad_x = max(45, int(info.start_btn.width * 1.3))
-        pad_y = max(12, int(info.start_btn.height * 1.1))
+        pad_x = min(65, max(28, int(info.start_btn.width * 0.45)))
+        pad_y = min(16, max(8, int(info.start_btn.height * 0.55)))
         patch = bgr[
             max(0, ly - pad_y) : min(h, ly + pad_y),
             max(0, lx - pad_x) : min(w, lx + pad_x),
         ]
         if patch.size > 0:
             phsv = cv2.cvtColor(patch, cv2.COLOR_BGR2HSV)
-            # Exclude white text pixels of the word "Start"
-            non_white = phsv[~((phsv[:, :, 1] < 45) & (phsv[:, :, 2] > 175))]
-            if non_white.size > 0:
-                mean_h = float(non_white[:, 0].mean())
-                mean_s = float(non_white[:, 1].mean())
-                mean_v = float(non_white[:, 2].mean())
-                info.start_hsv = (mean_h, mean_s, mean_v)
-                info.start_enabled = (12.0 <= mean_h <= 38.0) and (mean_s >= 135.0) and (mean_v >= 175.0)
+            # Measure ONLY the yellow/gold/olive button background pixels (immune to long text like 'Commencer'!)
+            gold_mask = (
+                (phsv[:, :, 0] >= 12)
+                & (phsv[:, :, 0] <= 42)
+                & (phsv[:, :, 1] >= 80)
+                & (phsv[:, :, 2] >= 55)
+            )
+            gold_px = phsv[gold_mask]
+            if gold_px.size >= 30:
+                mean_h = float(np.median(gold_px[:, 0]))
+                p75_s = float(np.percentile(gold_px[:, 1], 75))
+                p75_v = float(np.percentile(gold_px[:, 2], 75))
+                info.start_hsv = (mean_h, p75_s, p75_v)
+                info.start_enabled = (12.0 <= mean_h <= 38.0) and (p75_s >= 135.0) and (p75_v >= 165.0)
 
     # 2) Check red warning text below the menu buttons
     warn_top = int(h * 0.72)
