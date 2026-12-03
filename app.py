@@ -2004,7 +2004,7 @@ class BlueLockDesktopApp(ctk.CTk):
 
     def run_test(self) -> None:
         self._select_navigation(TAB_LIVE)
-        self._append_log("Scanning screen (F9)...")
+        self._append_log("Scanning screen (F7)...")
 
         def worker() -> None:
             try:
@@ -2017,17 +2017,17 @@ class BlueLockDesktopApp(ctk.CTk):
 
     def _start_hotkey_listener(self) -> None:
         def listener() -> None:
+            f7_prev = False
             f8_prev = False
-            f9_prev = False
             while not self._hotkey_stop.is_set():
+                f7_now = inp.is_vk_down(inp.VK_F7)
                 f8_now = inp.is_vk_down(inp.VK_F8)
-                f9_now = inp.is_vk_down(inp.VK_F9)
                 if f8_now and not f8_prev:
                     self.after(0, self.toggle_bot)
-                if f9_now and not f9_prev:
+                if f7_now and not f7_prev:
                     self.after(0, self.run_test)
+                f7_prev = f7_now
                 f8_prev = f8_now
-                f9_prev = f9_now
                 time.sleep(0.05)
 
         threading.Thread(target=listener, name="HotkeyListener", daemon=True).start()

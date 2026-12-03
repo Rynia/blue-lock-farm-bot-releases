@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import re
+import unicodedata
 from dataclasses import dataclass, field
 from typing import Dict, List, Optional, Tuple
 
@@ -86,16 +87,12 @@ class MatchScan:
 
 
 def _normalize_text(text: str) -> str:
-    """Lowercase and normalize Turkish / OCR confusable characters for robust matching."""
-    t = text.lower()
+    """Lowercase and normalize accented (FR/ES/PT/DE/TR) & OCR-confusable characters."""
+    t = (text or "").lower().replace("ß", "ss")
+    # Decompose Unicode accents (É -> e, ç -> c, ü -> u, ñ -> n, ã -> a, etc.)
+    t = "".join(ch for ch in unicodedata.normalize("NFKD", t) if not unicodedata.combining(ch))
     replacements = {
         "ı": "i",
-        "İ": "i",
-        "ş": "s",
-        "ğ": "g",
-        "ü": "u",
-        "ö": "o",
-        "ç": "c",
         "@": "a",
         "0": "o",
         "1": "l",
@@ -296,13 +293,115 @@ def _find_close_x_button(
     return (best_cx + origin_x, best_cy + origin_y)
 
 
+def _find_tournament_action_buttons_by_color(
+    bgr: np.ndarray,
+    origin_x: int = 0,
+    origin_y: int = 0,
+) -> Tuple[Optional[TextBox], Optional[TextBox]]:
+    """
+    Language-independent fallback for the Tournament modal's bottom button pair:
+      - Left:  wide green pill button ('Equip Best' / 'Équiper le mieux' / etc.)
+      - Right: wide gold/yellow/olive pill button ('Start' / 'Commencer' / etc.)
+    Only returns a pair when BOTH wide pills sit on the same horizontal row in the
+    lower-center region of the screen (prevents false positives on green grass!).
+    """
+    h, w = bgr.shape[:2]
+    if w < 320 or h < 240:
+        return (None, None)
+
+    y1 = int(h * 0.62)
+    y2 = int(h * 0.94)
+    x1 = int(w * 0.12)
+    x2 = int(w * 0.88)
+    roi = bgr[y1:y2, x1:x2]
+    if roi.size == 0:
+        return (None, None)
+
+    hsv = cv2.cvtColor(roi, cv2.COLOR_BGR2HSV)
+    min_bw = max(90, int(w * 0.13))
+    max_bw = int(w * 0.36)
+    min_bh = max(24, int(h * 0.038))
+    max_bh = int(h * 0.12)
+
+    def _find_pills(mask: np.ndarray) -> List[Tuple[int, int, int, int]]:
+        kernel = cv2.getStructuringElement(cv2.MORPH_RECT, (7, 5))
+        closed = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+        cnts, _ = cv2.findContours(closed, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+        pills: List[Tuple[int, int, int, int]] = []
+        for c in cnts:
+            bx, by, bw, bh = cv2.boundingRect(c)
+            if not (min_bw <= bw <= max_bw and min_bh <= bh <= max_bh):
+                continue
+            aspect = bw / max(1, bh)
+            if aspect < 2.2 or aspect > 7.5:
+                continue
+            area = cv2.contourArea(c)
+            if area / max(1, bw * bh) < 0.55:
+                continue
+            pills.append((bx, by, bw, bh))
+        return pills
+
+    # Green 'Equip Best' pill (dark-to-medium emerald green)
+    green_mask = cv2.inRange(hsv, (48, 45, 45), (92, 255, 220))
+    # Gold/yellow/olive 'Start' pill (covers both bright active gold and dim disabled olive)
+    gold_mask = cv2.inRange(hsv, (12, 75, 65), (38, 255, 255))
+
+    green_pills = _find_pills(green_mask)
+    gold_pills = _find_pills(gold_mask)
+    if not green_pills or not gold_pills:
+        return (None, None)
+
+    best_pair: Optional[Tuple[Tuple[int, int, int, int], Tuple[int, int, int, int]]] = None
+    best_score = -1.0
+    for gx, gy, gw, gh in green_pills:
+        g_cy = gy + gh / 2.0
+        for sx, sy, sw, sh in gold_pills:
+            s_cy = sy + sh / 2.0
+            # Must be on the same horizontal row, similar height, and Start to the right of Equip Best
+            if abs(g_cy - s_cy) > max(18, int(min(gh, sh) * 0.45)):
+                continue
+            if abs(gh - sh) > max(14, int(max(gh, sh) * 0.35)):
+                continue
+            gap = sx - (gx + gw)
+            if gap < 4 or gap > int(w * 0.12):
+                continue
+            # Pair should be roughly horizontally centered in the screen
+            pair_mid = (x1 + gx + x1 + sx + sw) / 2.0
+            if abs(pair_mid - w * 0.5) > w * 0.16:
+                continue
+            score = (gw * gh) + (sw * sh)
+            if score > best_score:
+                best_score = score
+                best_pair = ((gx, gy, gw, gh), (sx, sy, sw, sh))
+
+    if best_pair is None:
+        return (None, None)
+
+    (gx, gy, gw, gh), (sx, sy, sw, sh) = best_pair
+    eq_box = TextBox(
+        text="Equip Best",
+        x1=origin_x + x1 + gx,
+        y1=origin_y + y1 + gy,
+        x2=origin_x + x1 + gx + gw,
+        y2=origin_y + y1 + gy + gh,
+    )
+    st_box = TextBox(
+        text="Start",
+        x1=origin_x + x1 + sx,
+        y1=origin_y + y1 + sy,
+        x2=origin_x + x1 + sx + sw,
+        y2=origin_y + y1 + sy + sh,
+    )
+    return (eq_box, st_box)
+
+
 def inspect_tournament_menu(
     ocr: FastWindowsOCR,
     bgr: np.ndarray,
     origin_x: int = 0,
     origin_y: int = 0,
 ) -> MenuInspection:
-    """Inspect a full Roblox frame to determine Tournament menu state and button coordinates."""
+    """Inspect a full Roblox frame to determine Tournament menu state and button coordinates (multi-language)."""
     info = MenuInspection()
     h, w = bgr.shape[:2]
     lines = ocr.recognize(bgr, offset_x=origin_x, offset_y=origin_y)
@@ -312,22 +411,45 @@ def inspect_tournament_menu(
     opposing_team: Optional[TextBox] = None
     rewards_box: Optional[TextBox] = None
 
+    _START_WORDS = (
+        "start", "commencer", "demarrer", "lancer", "iniciar", "comenzar",
+        "empezar", "starten", "basla", "baslat", "jouer", "jugar", "jogar",
+    )
+
     for box in lines:
         norm = _normalize_text(box.text)
         if not norm:
             continue
-        if "equip" in norm and ("best" in norm or "eq" in norm):
-            info.equip_best = box
-        elif norm == "start" or ("start" in norm and len(norm) <= 8):
-            # Pick the one near the lower half of the screen
-            if info.start_btn is None or box.cy > info.start_btn.cy:
-                info.start_btn = box
-        elif "your team" in norm:
+        # Multi-language 'Equip Best' (EN/FR/ES/PT/DE/TR)
+        if (
+            ("equip" in norm and any(k in norm for k in ("best", "mieux", "meilleur", "mejor", "melhor", "eq")))
+            or ("equiper" in norm and len(norm) <= 22)
+            or ("beste" in norm and "ausrust" in norm)
+            or ("en iyi" in norm and ("kusan" in norm or "takim" in norm or "ekip" in norm))
+            or ("mejor" in norm and "equipo" in norm)
+            or ("melhor" in norm and ("equipe" in norm or "time" in norm))
+        ):
+            if info.equip_best is None or box.cy > info.equip_best.cy:
+                info.equip_best = box
+        # Multi-language 'Start' (EN/FR/ES/PT/DE/TR) in lower half of the modal
+        elif any(norm == sw or (sw in norm and len(norm) <= len(sw) + 3) for sw in _START_WORDS):
+            if box.cy - origin_y >= int(h * 0.55):
+                if info.start_btn is None or box.cy > info.start_btn.cy:
+                    info.start_btn = box
+        elif any(k in norm for k in ("your team", "votre equipe", "ton equipe", "tu equipo", "sua equipe", "seu time", "dein team", "takimin")):
             your_team = box
-        elif "opposing" in norm and "team" in norm:
+        elif any(k in norm for k in ("opposing", "equipe adverse", "adversaire", "equipo rival", "equipo contrario", "equipe adversaria", "gegner", "rakip")):
             opposing_team = box
-        elif "rewards" in norm or norm == "reward":
+        elif any(k in norm for k in ("reward", "recompense", "recompensa", "belohnung", "odul")):
             rewards_box = box
+
+    # Language-independent color+geometry fallback for Equip Best (green) & Start (gold) button pair
+    if info.equip_best is None or info.start_btn is None:
+        col_eq, col_st = _find_tournament_action_buttons_by_color(bgr, origin_x=origin_x, origin_y=origin_y)
+        if info.equip_best is None and col_eq is not None:
+            info.equip_best = col_eq
+        if info.start_btn is None and col_st is not None:
+            info.start_btn = col_st
 
     info.menu_open = bool(
         (info.equip_best is not None and info.start_btn is not None)
@@ -431,50 +553,69 @@ def classify_match_lines(
         if not norm:
             continue
 
-        # End of match signals
-        if (
-            "match over" in norm
-            or "match ouer" in norm
-            or "match ever" in norm
-            or "you win" in norm
-            or "you lose" in norm
-            or "goal lead" in norm
-            or "final score" in norm
-            or "final sure" in norm
-            or "completed" in norm
+        # End of match signals (multi-language: EN/FR/ES/PT/DE/TR)
+        if any(
+            kw in norm
+            for kw in (
+                "match over", "match ouer", "match ever",
+                "fin du match", "match termine", "fin del partido", "partido terminado",
+                "fim de jogo", "fim da partida", "spielende", "mac bitti",
+                "you win", "vous avez gagne", "victoire", "ganaste", "victoria",
+                "voce venceu", "vitoria", "gewonnen", "kazandin",
+                "you lose", "vous avez perdu", "defaite", "perdiste", "derrota",
+                "voce perdeu", "verloren", "kaybettin",
+                "goal lead", "final score", "final sure", "score final",
+                "marcador final", "placar final",
+                "completed", "termine", "completado", "concluido", "abgeschlossen", "tamamlandi",
+            )
         ):
             scan.match_ended = True
             scan.end_reason = box.text
-            if "you win" in norm or "goal lead" in norm:
+            if any(w in norm for w in ("you win", "goal lead", "gagne", "victoire", "ganaste", "victoria", "venceu", "vitoria", "gewonnen", "kazandin")):
                 scan.won = True
             continue
 
-        if "forfeit" in norm:
+        if any(f in norm for f in ("forfeit", "abandonner", "forfait", "rendirse", "desistir", "aufgeben", "pes et")):
             scan.forfeit_visible = True
             continue
 
-        # Priority 1: Shoot for goal
+        # Priority 1: Shoot for goal (EN/FR/ES/PT/DE/TR)
         if (
             ("shoot" in norm and ("goal" in norm or "for" in norm))
             or ("oot" in norm and "for" in norm)
             or ("for goal" in norm)
             or ("shoot for" in norm)
+            or ("tirer" in norm and any(k in norm for k in ("but", "goal", "cadre", "marqu")))
+            or ("tir au but" in norm)
+            or ("pour le but" in norm)
+            or ("disparar" in norm and any(k in norm for k in ("gol", "arco", "porteria")))
+            or ("tirar a gol" in norm)
+            or ("tiro a gol" in norm)
+            or ("chutar" in norm and any(k in norm for k in ("gol", "goal")))
+            or ("para o gol" in norm)
+            or ("schiessen" in norm or "aufs tor" in norm or "torschuss" in norm)
+            or ("sut cek" in norm or "gol icin" in norm or "kaleye sut" in norm)
         ):
             scan.shoot_for_goal = box
             continue
 
-        # Priority 2: Keep ball
+        # Priority 2: Keep ball (EN/FR/ES/PT/DE/TR)
         if (
             ("keep" in norm and "ball" in norm)
             or ("eep" in norm and "ball" in norm)
             or ("eap" in norm and "ball" in norm)
-            or ("ball" in norm and "pass" not in norm and "player" not in norm and len(norm) <= 14)
+            or (any(v in norm for v in ("garder", "conserver")) and any(b in norm for b in ("ball", "balle", "ballon")))
+            or (any(v in norm for v in ("mantener", "conservar")) and any(b in norm for b in ("balon", "pelota", "bola")))
+            or (any(v in norm for v in ("manter", "segurar", "guardar")) and "bola" in norm)
+            or ("ball" in norm and any(v in norm for v in ("halten", "behalten")))
+            or ("topu tut" in norm or "topu koru" in norm or "topu sakla" in norm)
+            or ("ball" in norm and "pass" not in norm and "player" not in norm and "joueur" not in norm and len(norm) <= 14)
         ):
             scan.keep_ball = box
             continue
 
-        # Priority 3: Pass to Player A (vs B/C/D)
-        if "pass" in norm or "player" in norm or "plaver" in norm:
+        # Priority 3: Pass to Player A (EN/FR/ES/PT/DE/TR + blue 'A' visual badge)
+        if any(k in norm for k in ("pass", "passe", "pasar", "passar", "pas ", "player", "plaver", "joueur", "jugador", "jogador", "spieler", "oyuncu")):
             tokens = norm.split()
             ends_with_a = len(tokens) >= 2 and tokens[-1] == "a"
             ends_with_other = len(tokens) >= 2 and tokens[-1] in ("b", "c", "d", "e")
@@ -1195,17 +1336,16 @@ def detect_weak_team_continue_popup(
         if any(
             kw in bn
             for kw in (
-                "much weaker",
-                "certainly lose",
-                "almost certainly",
-                "team is much",
-                "will almost",
+                "much weaker", "certainly lose", "almost certainly", "team is much", "will almost",
+                "plus faible", "certainement perdre", "beaucoup plus faible",
+                "mas debil", "seguramente perder", "mais fraco", "quase certamente",
+                "viel schwacher", "sicher verlieren", "cok daha zayif",
             )
         ) and "opposing team" not in bn and "likely lose" not in bn:
             warn_boxes.append(b)
-        if "continue" in bn or "continu" in bn:
+        if any(k in bn for k in ("continue", "continu", "weiter", "fortfahren", "devam")):
             continue_box = b
-        elif "cancel" in bn:
+        elif any(k in bn for k in ("cancel", "annuler", "cancelar", "abbrechen", "iptal")):
             cancel_box = b
 
     if not warn_boxes and not (cancel_box is not None and continue_box is not None):
@@ -1316,7 +1456,7 @@ def find_tournament_prompt_box(
     lines = ocr.recognize(crop, offset_x=origin_x + x1, offset_y=origin_y + y1)
     for b in lines:
         norm = _normalize_text(b.text)
-        if "tournament" in norm and "forfeit" not in norm:
+        if any(t in norm for t in ("tournament", "tournoi", "torneo", "torneio", "turnier", "turnuva")) and "forfeit" not in norm:
             return b
     return None
 
@@ -1405,7 +1545,10 @@ def _is_ready_text(text: str) -> bool:
         return False
     if any(
         k in norm
-        for k in ("ready", "readv", "reacly", "read!", "reody", "reaoy", "rcady", "reedy", "beady", "keady", "eady")
+        for k in (
+            "ready", "readv", "reacly", "read!", "reody", "reaoy", "rcady", "reedy", "beady", "keady", "eady",
+            "pret", "prete", "listo", "pronto", "bereit", "hazir",
+        )
     ):
         return True
     for tok in re.findall(r"[a-z0-9]{4,6}", text.strip().lower()):

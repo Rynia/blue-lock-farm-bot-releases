@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-APP_VERSION = "3.0.0"
+APP_VERSION = "3.0.1"
 
 GITHUB_OWNER = "Rynia"
 GITHUB_REPO = "blue-lock-farm-bot-releases"

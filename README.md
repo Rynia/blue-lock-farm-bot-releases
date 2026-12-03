@@ -71,7 +71,7 @@ Auto-detects your Windows language on first launch, and switches **instantly wit
 | Key | Action |
 | :---: | :--- |
 | **`F8`** | **Start / Stop** the bot immediately |
-| **`F9`** | **Read-Only Screen Test** — prints what the bot currently detects in Live Console without clicking |
+| **`F7`** | **Read-Only Screen Test** — prints what the bot currently detects in Live Console without clicking |
 
 ---
 
@@ -80,7 +80,7 @@ Auto-detects your Windows language on first launch, and switches **instantly wit
 <details>
 <summary><strong>The bot presses "E" but the Tournament menu never opens</strong></summary>
 
-Make sure you manually walked onto the field and stopped at a spot where **`[E] Tournament`** remains clearly visible on screen while idle. Also ensure the Roblox window is not minimized or covered by another window. You can press **`F9`** to check what the bot sees without clicking.
+Make sure you manually walked onto the field and stopped at a spot where **`[E] Tournament`** remains clearly visible on screen while idle. Also ensure the Roblox window is not minimized or covered by another window. You can press **`F7`** to check what the bot sees without clicking.
 
 </details>
 

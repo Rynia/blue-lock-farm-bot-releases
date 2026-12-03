@@ -101,7 +101,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Quick setup, hotkeys, tips, and troubleshooting",
         "bot_status": "BOT STATUS",
         "uptime_prefix": "Uptime",
-        "btn_test": " Test (F9)",
+        "btn_test": " Test (F7)",
         "btn_start": " START  (F8)",
         "btn_stop": " STOP  (F8)",
         "btn_update_avail": "⬆  Update Available!",
@@ -249,14 +249,14 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "st_error": "ERROR",
         "guide_critical_title": "⚠  CRITICAL REQUIREMENT — READ BEFORE STARTING!",
         "guide_critical_body": "FOR THE BOT TO WORK, YOU MUST WALK ONTO THE FIELD AND THE \"TOURNAMENT\" PROMPT MUST BE VISIBLE WHILE STANDING STILL — OTHERWISE IT WILL NOT WORK!",
-        "guide_critical_sub": "Walk your character onto the field manually, stop right where \"[E] Tournament\" is clearly visible on screen, verify with F9 if needed, and only then press F8.",
+        "guide_critical_sub": "Walk your character onto the field manually, stop right where \"[E] Tournament\" is clearly visible on screen, verify with F7 if needed, and only then press F8.",
         "guide_sections": [
             (
                 "1. Step-by-Step Setup & First Launch",
                 "1) Open Roblox and join Blue Lock Farm (both F11 fullscreen and windowed mode are supported).\n"
                 "2) Make sure the Roblox window is visible on your screen (do not minimize or cover it).\n"
                 "3) Manually walk your character onto the pitch and stand still where '[E] Tournament' stays visible.\n"
-                "4) Optional: Press F9 to run a read-only Screen Test — the Live Console shows what the bot sees without clicking.\n"
+                "4) Optional: Press F7 to run a read-only Screen Test — the Live Console shows what the bot sees without clicking.\n"
                 "5) Press F8 (or click the green START button) to begin automated farming.\n"
                 "• Press F8 again at any moment to stop immediately.",
             ),
@@ -299,7 +299,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "7. Hotkeys, Troubleshooting & Common Fixes",
-                "• F8: Start / Stop Bot immediately    • F9: Read-only Screen Test (no clicks)\n"
+                "• F8: Start / Stop Bot immediately    • F7: Read-only Screen Test (no clicks)\n"
                 "• Bot presses 'E' but Tournament menu doesn't open:\n"
                 "   → Check that your character is standing close enough on the field so '[E] Tournament' stays visible while idle.\n"
                 "• Match options aren't detected on an unusual resolution or Windows display scaling:\n"
@@ -336,7 +336,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Hızlı başlangıç, kısayollar, ipuçları ve sorun giderme",
         "bot_status": "BOT DURUMU",
         "uptime_prefix": "Süre",
-        "btn_test": " Test (F9)",
+        "btn_test": " Test (F7)",
         "btn_start": " BAŞLAT  (F8)",
         "btn_stop": " DURDUR  (F8)",
         "btn_update_avail": "⬆  Güncelleme Hazır!",
@@ -484,14 +484,14 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "st_error": "HATA",
         "guide_critical_title": "⚠  KRİTİK KURAL — BAŞLAMADAN ÖNCE MUTLAKA OKUYUN!",
         "guide_critical_body": "BOTUN ÇALIŞMASI İÇİN SAHAYA GİTMENİZ VE DURDUĞUNUZ ZAMAN \"TOURNAMENT\" YAZISININ GÖZÜKMESİ ŞARTTIR, YOKSA ÇALIŞMAZ!",
-        "guide_critical_sub": "Karakterinizi sahaya kendiniz yürütün, ekranda \"[E] Tournament\" yazısı sabit ve net görünürken durun; isterseniz F9 ile test edip ancak ondan sonra F8'e basın.",
+        "guide_critical_sub": "Karakterinizi sahaya kendiniz yürütün, ekranda \"[E] Tournament\" yazısı sabit ve net görünürken durun; isterseniz F7 ile test edip ancak ondan sonra F8'e basın.",
         "guide_sections": [
             (
                 "1. Adım Adım Kurulum & İlk Başlatma",
                 "1) Roblox'ta Blue Lock Farm oyununa girin (F11 tam ekran veya pencereli modun ikisi de sorunsuz çalışır).\n"
                 "2) Roblox penceresinin ekranda görünür olduğundan emin olun (simge durumuna küçültmeyin, üstünü başka pencereyle kapatmayın).\n"
                 "3) Karakterinizi manuel olarak sahaya götürün ve durduğunuzda '[E] Tournament' yazısının ekranda sabit göründüğü noktada bekleyin.\n"
-                "4) İsteğe bağlı: Klavyeden F9'a basarak tıklamasız Ekran Testi yapın — Canlı Konsol botun ekranda neleri gördüğünü anında yazar.\n"
+                "4) İsteğe bağlı: Klavyeden F7'a basarak tıklamasız Ekran Testi yapın — Canlı Konsol botun ekranda neleri gördüğünü anında yazar.\n"
                 "5) F8 tuşuna basın (veya sağ üstteki yeşil BAŞLAT butonuna tıklayın) — bot tüm turnuva döngüsünü devralır.\n"
                 "• İstediğiniz an tekrar F8'e basarak botu anında durdurabilirsiniz.",
             ),
@@ -534,7 +534,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "7. Kısayollar, Sorun Giderme & Sık Karşılaşılan Durumlar",
-                "• F8 : Botu Anında Başlat / Durdur    • F9 : Ekranı Test Et (hiçbir yere tıklamaz)\n"
+                "• F8 : Botu Anında Başlat / Durdur    • F7 : Ekranı Test Et (hiçbir yere tıklamaz)\n"
                 "• Bot 'E' tuşuna basıyor ama turnuva menüsü açılmıyor:\n"
                 "   → Karakterin sahada yeterince yakında değil veya durduğunda '[E] Tournament' yazısı ekranda net görünmüyor. Konumunu düzelt.\n"
                 "• Farklı çözünürlük / Windows ölçeklemede maç seçenekleri okunmuyorsa:\n"
@@ -570,7 +570,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Schnellstart, Tastenkürzel, Tipps und Fehlerbehebung",
         "bot_status": "BOT-STATUS",
         "uptime_prefix": "Laufzeit",
-        "btn_test": " Test (F9)",
+        "btn_test": " Test (F7)",
         "btn_start": " STARTEN  (F8)",
         "btn_stop": " STOPPEN  (F8)",
         "btn_update_avail": "⬆  Update verfügbar!",
@@ -697,7 +697,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. Schritt-für-Schritt-Einrichtung & Start",
                 "1) Starte Blue Lock Farm in Roblox (Vollbild F11 oder Fenstermodus — nicht minimieren).\n"
                 "2) Gehe manuell aufs Feld und bleibe direkt vor '[E] Tournament' stehen, sodass der Hinweis dauerhaft sichtbar bleibt.\n"
-                "3) Optional: Drücke F9 für einen Bildschirmtest ohne Klicks (zeigt in der Live-Konsole, was der Bot erkennt).\n"
+                "3) Optional: Drücke F7 für einen Bildschirmtest ohne Klicks (zeigt in der Live-Konsole, was der Bot erkennt).\n"
                 "4) Drücke F8 (oder klicke auf STARTEN) — drücke jederzeit erneut F8 zum sofortigen Stoppen.",
             ),
             (
@@ -725,7 +725,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. Tastenkürzel & Fehlerbehebung",
-                "• F8: Start / Stopp    • F9: Bildschirmtest ohne Klicks\n"
+                "• F8: Start / Stopp    • F7: Bildschirmtest ohne Klicks\n"
                 "• Menü öffnet nicht? Prüfe, ob '[E] Tournament' im Stehen klar sichtbar ist.\n"
                 "• Optionen nicht erkannt? Einstellungen → 'Bereich wählen' nutzen.\n"
                 "• Datenordner: %LOCALAPPDATA%\\BlueLockFarmBot (bleibt bei Updates erhalten).",
@@ -756,7 +756,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Démarrage rapide, raccourcis et dépannage",
         "bot_status": "ÉTAT DU BOT",
         "uptime_prefix": "Durée",
-        "btn_test": " Test (F9)",
+        "btn_test": " Test (F7)",
         "btn_start": " DÉMARRER (F8)",
         "btn_stop": " ARRÊTER (F8)",
         "btn_update_avail": "⬆  Mise à jour dispo !",
@@ -846,7 +846,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. Configuration & Premier Lancement",
                 "1) Lancez Blue Lock Farm dans Roblox (plein écran F11 ou mode fenêtré — ne réduisez pas la fenêtre).\n"
                 "2) Marchez manuellement sur le terrain et arrêtez-vous devant '[E] Tournament' afin que le texte reste visible.\n"
-                "3) Optionnel : appuyez sur F9 pour tester la détection sans cliquer (visible dans la Console Live).\n"
+                "3) Optionnel : appuyez sur F7 pour tester la détection sans cliquer (visible dans la Console Live).\n"
                 "4) Appuyez sur F8 (ou cliquez sur DÉMARRER) — rappuyez sur F8 à tout moment pour arrêter.",
             ),
             (
@@ -874,7 +874,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. Raccourcis & Dépannage",
-                "• F8 : Démarrer / Arrêter    • F9 : Test d'écran sans cliquer\n"
+                "• F8 : Démarrer / Arrêter    • F7 : Test d'écran sans cliquer\n"
                 "• Le menu ne s'ouvre pas ? Vérifiez que '[E] Tournament' reste bien visible quand vous êtes immobile.\n"
                 "• Options non détectées ? Utilisez Paramètres → 'Zone personnalisée'.\n"
                 "• Données locales : %LOCALAPPDATA%\\BlueLockFarmBot (conservées lors des mises à jour).",
@@ -905,7 +905,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Inicio rápido, atajos y solución de problemas",
         "bot_status": "ESTADO DEL BOT",
         "uptime_prefix": "Tiempo",
-        "btn_test": " Test (F9)",
+        "btn_test": " Test (F7)",
         "btn_start": " INICIAR  (F8)",
         "btn_stop": " DETENER  (F8)",
         "btn_update_avail": "⬆  ¡Actualización!",
@@ -975,7 +975,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. Configuración Paso a Paso",
                 "1) Abre Blue Lock Farm en Roblox (pantalla completa F11 o ventana — no la minimices).\n"
                 "2) Camina manualmente al campo y quédate quieto frente a '[E] Tournament' hasta ver el aviso fijo.\n"
-                "3) Opcional: pulsa F9 para hacer una prueba de pantalla sin clics.\n"
+                "3) Opcional: pulsa F7 para hacer una prueba de pantalla sin clics.\n"
                 "4) Pulsa F8 (o el botón verde INICIAR) — vuelve a pulsar F8 para detener al instante.",
             ),
             (
@@ -1003,7 +1003,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. Atajos y Solución de Problemas",
-                "• F8: Iniciar / Detener    • F9: Prueba de pantalla sin clics\n"
+                "• F8: Iniciar / Detener    • F7: Prueba de pantalla sin clics\n"
                 "• Si no abre el torneo, confirma que '[E] Tournament' está visible estando quieto.\n"
                 "• Si no detecta opciones en tu monitor, usa Ajustes → 'Select Custom Region'.\n"
                 "• Datos locales: %LOCALAPPDATA%\\BlueLockFarmBot (no se borran al actualizar).",
@@ -1034,7 +1034,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Início rápido, atalhos e solução de problemas",
         "bot_status": "STATUS DO BOT",
         "uptime_prefix": "Tempo",
-        "btn_test": " Testar (F9)",
+        "btn_test": " Testar (F7)",
         "btn_start": " INICIAR  (F8)",
         "btn_stop": " PARAR  (F8)",
         "btn_update_avail": "⬆  Atualização!",
@@ -1104,7 +1104,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. Configuração Passo a Passo",
                 "1) Abra o Blue Lock Farm no Roblox (tela cheia F11 ou janela — não minimize).\n"
                 "2) Caminhe manualmente até o campo e fique parado em frente ao '[E] Tournament' visível.\n"
-                "3) Opcional: pressione F9 para testar a leitura da tela sem clicar.\n"
+                "3) Opcional: pressione F7 para testar a leitura da tela sem clicar.\n"
                 "4) Pressione F8 (ou clique em INICIAR) — aperte F8 novamente para parar na hora.",
             ),
             (
@@ -1132,7 +1132,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. Atalhos & Solução de Problemas",
-                "• F8: Iniciar / Parar    • F9: Teste de tela sem cliques\n"
+                "• F8: Iniciar / Parar    • F7: Teste de tela sem cliques\n"
                 "• Torneio não abre? Confirme se '[E] Tournament' continua visível com o personagem parado.\n"
                 "• Opções não detectadas? Use Configurações → 'Select Custom Region'.\n"
                 "• Pasta de dados: %LOCALAPPDATA%\\BlueLockFarmBot (mantida em atualizações).",
@@ -1163,7 +1163,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "Быстрый старт, горячие клавиши и решение проблем",
         "bot_status": "СТАТУС БОТА",
         "uptime_prefix": "Время",
-        "btn_test": " Тест (F9)",
+        "btn_test": " Тест (F7)",
         "btn_start": " СТАРТ  (F8)",
         "btn_stop": " СТОП  (F8)",
         "btn_update_avail": "⬆  Доступно обновление!",
@@ -1233,7 +1233,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. Пошаговая настройка и запуск",
                 "1) Откройте Blue Lock Farm в Roblox (полный экран F11 или окно — не сворачивайте).\n"
                 "2) Вручную выйдите на поле и встаньте прямо перед '[E] Tournament', чтобы надпись оставалась видимой.\n"
-                "3) По желанию нажмите F9 для теста экрана без кликов (в Консоли видно, что распознаёт бот).\n"
+                "3) По желанию нажмите F7 для теста экрана без кликов (в Консоли видно, что распознаёт бот).\n"
                 "4) Нажмите F8 (или зелёную кнопку СТАРТ) — повторное нажатие F8 мгновенно остановит бота.",
             ),
             (
@@ -1261,7 +1261,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. Горячие клавиши и решение проблем",
-                "• F8: Старт / Стоп    • F9: Тест экрана без кликов\n"
+                "• F8: Старт / Стоп    • F7: Тест экрана без кликов\n"
                 "• Меню турнира не открывается? Убедитесь, что '[E] Tournament' видно на экране, пока персонаж стоит.\n"
                 "• Не видит кнопки в матче? Используйте Настройки → 'Select Custom Region'.\n"
                 "• Данные хранятся в %LOCALAPPDATA%\\BlueLockFarmBot (не удаляются при обновлениях).",
@@ -1292,7 +1292,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
         "page_guide_sub": "クイックスタート、ショートカット、トラブル対処",
         "bot_status": "ボット状態",
         "uptime_prefix": "稼働",
-        "btn_test": " テスト (F9)",
+        "btn_test": " テスト (F7)",
         "btn_start": " 開始  (F8)",
         "btn_stop": " 停止  (F8)",
         "btn_update_avail": "⬆  アップデートあり！",
@@ -1362,7 +1362,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
                 "1. ステップ別セットアップ & 起動方法",
                 "1) RobloxでBlue Lock Farmを開きます（F11全画面・ウィンドウ両対応／最小化しないでください）。\n"
                 "2) 手動でフィールドへ移動し、「[E] Tournament」が表示され続ける位置で停止します。\n"
-                "3) 任意：F9キーでクリック無しの画面テストを実行し、認識状態をライブコンソールで確認できます。\n"
+                "3) 任意：F7キーでクリック無しの画面テストを実行し、認識状態をライブコンソールで確認できます。\n"
                 "4) F8キー（または緑の開始ボタン）で開始します。もう一度F8を押すといつでも即停止します。",
             ),
             (
@@ -1390,7 +1390,7 @@ _STRINGS: Dict[str, Dict[str, str]] = {
             ),
             (
                 "6. ショートカット & トラブルシューティング",
-                "• F8：ボット開始 / 停止    • F9：画面テスト（クリック無し）\n"
+                "• F8：ボット開始 / 停止    • F7：画面テスト（クリック無し）\n"
                 "• メニューが開かない場合：立ち止まった状態で「[E] Tournament」が見えているか確認してください。\n"
                 "• 選択肢が認識されない場合：設定 →「Select Custom Region」でエリアを指定してください。\n"
                 "• データ保存先：%LOCALAPPDATA%\\BlueLockFarmBot（アップデートしても消えません）。",
