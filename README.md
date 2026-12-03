@@ -8,7 +8,7 @@
 [![Downloads](https://img.shields.io/github/downloads/Rynia/blue-lock-farm-bot-releases/total?style=for-the-badge&color=10B981)](https://github.com/Rynia/blue-lock-farm-bot-releases/releases)
 [![Platform](https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=for-the-badge&logo=windows)](https://github.com/Rynia/blue-lock-farm-bot-releases/releases/latest)
 [![Languages](https://img.shields.io/badge/Languages-8-8B5CF6?style=for-the-badge)](#-supported-languages-8)
-[![License](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-GPLv3-F59E0B?style=for-the-badge)](LICENSE)
 
 <p>
   <strong>100% External Computer Vision (Windows OCR + OpenCV + Standard Win32 Input)</strong><br>
@@ -131,4 +131,4 @@ Found a bug, OCR misread, translation issue, or have a feature idea?
 
 This project is an independent open-source automation tool built for educational and personal use. It relies strictly on external screen reading and standard Windows keyboard/mouse input — it never injects into or modifies Roblox client memory or game files. Use responsibly and at your own discretion.
 
-Released under the **[MIT License](LICENSE)**.
+Released under the **[GNU General Public License v3.0 (GPLv3)](LICENSE)** — anyone redistributing or modifying this project must keep it open-source under the same license and credit the original project.

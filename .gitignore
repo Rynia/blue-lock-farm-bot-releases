@@ -30,6 +30,11 @@ rewards_captures/
 spawn_snapshots/
 days/
 
+# Maintainer-only build/release helper scripts (kept locally)
+publish_release.py
+package_share_zip.py
+make_icon.py
+
 # IDE / OS
 .vscode/
 .idea/
